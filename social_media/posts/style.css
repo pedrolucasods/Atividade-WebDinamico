@@ -8,13 +8,15 @@ body{
     display: flex;
     height: 100vh;
     padding: 40px;
+    background-color: var(--color-page-background);
+    color: var(--color-text);
 }
 
 .container{
     display: flex;
     flex-direction: column;
     position: relative;
-    background-color: rgb(163, 163, 250);
+    background-color: var(--color-container);
     width: 100%;
     border-radius: 30px;
     padding: 10px;
@@ -23,7 +25,7 @@ body{
 
 .menu{
     display: flex;
-    background-color: antiquewhite;
+    background-color: var(--color-surface);
     width: 100%;
     justify-content: space-between;
     padding: 10px;
@@ -46,10 +48,10 @@ body{
     min-height: 42px;
     margin: 0;
     padding: 0 14px;
-    border: 1px solid rgba(39, 87, 217, 0.2);
+    border: 1px solid var(--color-border);
     border-radius: 12px;
-    background-color: #fff;
-    color: #303653;
+    background-color: var(--color-surface);
+    color: var(--color-text);
     font: inherit;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -68,9 +70,9 @@ body{
 
 .menu-actions select:focus,
 .menu-actions input:focus{
-    border-color: #2757d9;
+    border-color: var(--color-accent);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(39, 87, 217, 0.15);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .button-link{
@@ -82,7 +84,7 @@ body{
 .list-posts{
     display: flex;
     flex-direction: column;
-    background-color: rgb(111, 111, 192);
+    background-color: var(--color-list-background);
     flex: 1;
     min-height: 0;
     width: 90%;
@@ -94,6 +96,35 @@ body{
     overflow-y: auto;
 }
 
+.pagination{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.pagination button{
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.pagination button:disabled{
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.pagination span{
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
 .empty{
     display: none;
     position: absolute;
@@ -103,7 +134,7 @@ body{
     padding-top: 80px;
     justify-content: center;
     align-items: center;
-    background-color: transparent;
+    background-color: var(--color-transparent);
     z-index: 1;
     pointer-events: none;
 }
@@ -119,7 +150,7 @@ body{
     display: block;
     padding: 10px;
     width: 100%;
-    background-color: transparent;
+    background-color: var(--color-transparent);
 }
 
 .title-list{
@@ -132,7 +163,7 @@ body{
 .post{
     display: flex;
     flex-direction: column;
-    background-color: aqua;
+    background-color: var(--color-surface);
     width: 60%;
     max-height: 600px;
     flex-shrink: 0;
@@ -175,16 +206,16 @@ body{
     width: 100%;
     min-height: 0;
     padding: 18px 20px;
-    border: 1px solid rgba(39, 87, 217, 0.12);
+    border: 1px solid var(--color-border);
     border-radius: 12px;
-    background-color: #fffaf0;
-    box-shadow: 0 4px 12px rgba(39, 52, 100, 0.1);
+    background-color: var(--color-surface);
+    box-shadow: 0 4px 12px var(--color-shadow);
 }
 
 .post-info h3{
     width: 100%;
     margin: 0 0 10px;
-    color: #2757d9;
+    color: var(--color-accent);
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 25px;
     font-weight: 600;
@@ -198,7 +229,7 @@ body{
 
 .body-post p{
     margin: 0;
-    color: #45475a;
+    color: var(--color-text-secondary);
     font-size: 16px;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -212,8 +243,8 @@ body{
     margin: auto 0 0;
     padding: 7px 11px;
     border-radius: 20px;
-    background-color: rgba(39, 87, 217, 0.09);
-    color: #2757d9;
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
     cursor: pointer;
 }
 
@@ -236,7 +267,7 @@ body{
     min-height: 0;
     margin: 12px 0 0;
     padding: 12px 4px 4px 0;
-    border-top: 1px solid rgba(39, 87, 217, 0.14);
+    border-top: 1px solid var(--color-border);
     overflow-y: auto;
 }
 
@@ -249,9 +280,9 @@ body{
     width: 100%;
     margin: 0;
     padding: 12px 14px;
-    border: 1px solid rgba(39, 87, 217, 0.1);
+    border: 1px solid var(--color-border);
     border-radius: 10px;
-    background-color: #f4f6ff;
+    background-color: var(--color-surface-muted);
 }
 
 .user-comment-email{
@@ -260,13 +291,13 @@ body{
     gap: 7px;
     width: 100%;
     margin: 0;
-    color: #777b91;
+    color: var(--color-text-muted);
     font-size: 13px;
 }
 
 .user-comment-email .material-icons{
     flex-shrink: 0;
-    color: #6975c8;
+    color: var(--color-accent);
     font-size: 18px;
     margin: 0;
 }
@@ -278,7 +309,7 @@ body{
 .title-comment{
     width: 100%;
     margin: 9px 0 4px;
-    color: #303653;
+    color: var(--color-text);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
@@ -297,7 +328,7 @@ body{
 .body-comment{
     width: 100%;
     margin: 0;
-    color: #55596d;
+    color: var(--color-text-secondary);
     font-size: 14px;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -324,6 +355,10 @@ body{
     .menu-actions input{
         flex: 1;
         min-width: 0;
+    }
+
+    .pagination{
+        flex-wrap: wrap;
     }
 
     .post-info{

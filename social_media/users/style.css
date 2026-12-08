@@ -8,13 +8,15 @@ body{
     display: flex;
     height: 100vh;
     padding: 40px;
+    background-color: var(--color-page-background);
+    color: var(--color-text);
 }
 
 .container{
     display: flex;
     flex-direction: column;
     position: relative;
-    background-color: rgb(163, 163, 250);
+    background-color: var(--color-container);
     width: 100%;
     border-radius: 30px;
     padding: 10px;
@@ -23,7 +25,7 @@ body{
 
 .menu{
     display: flex;
-    background-color: antiquewhite;
+    background-color: var(--color-surface);
     width: 100%;
     justify-content: space-between;
     padding: 10px;
@@ -46,10 +48,10 @@ body{
     min-height: 42px;
     margin: 0;
     padding: 0 14px;
-    border: 1px solid rgba(39, 87, 217, 0.2);
+    border: 1px solid var(--color-border);
     border-radius: 12px;
-    background-color: #fff;
-    color: #303653;
+    background-color: var(--color-surface);
+    color: var(--color-text);
     font: inherit;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -61,9 +63,9 @@ body{
 
 .menu-actions select:focus,
 .menu-actions input:focus{
-    border-color: #2757d9;
+    border-color: var(--color-accent);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(39, 87, 217, 0.15);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .menu-actions input{
@@ -79,7 +81,7 @@ body{
 .list-users{
     display: flex;
     flex-direction: column;
-    background-color: rgb(111, 111, 192);
+    background-color: var(--color-list-background);
     flex: 1;
     min-height: 0;
     width: 90%;
@@ -100,7 +102,7 @@ body{
     padding-top: 80px;
     justify-content: center;
     align-items: center;
-    background-color: transparent;
+    background-color: var(--color-transparent);
     z-index: 1;
     pointer-events: none;
 }
@@ -115,7 +117,7 @@ body{
 .user{
     display: flex;
     flex-direction: column;
-    background-color: aqua;
+    background-color: var(--color-surface);
     width: 60%;
     flex-shrink: 0;
     padding: 10px;
@@ -165,10 +167,10 @@ body{
     width: 100%;
     min-height: 120px;
     padding: 18px 20px;
-    border: 1px solid rgba(39, 87, 217, 0.12);
+    border: 1px solid var(--color-border);
     border-radius: 12px;
-    background-color: #fffaf0;
-    box-shadow: 0 4px 12px rgba(39, 52, 100, 0.1);
+    background-color: var(--color-surface);
+    box-shadow: 0 4px 12px var(--color-shadow);
 }
 
 .user-email{
@@ -178,7 +180,7 @@ body{
     gap: 5px;
     width: 100%;
     margin: 0;
-    color: #45475a;
+    color: var(--color-text-secondary);
     font-size: 16px;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -191,7 +193,7 @@ body{
 .user-email .material-icons{
     flex-shrink: 0;
     margin: 0;
-    color: #6975c8;
+    color: var(--color-accent);
     font-size: 18px;    
 }
 
@@ -204,14 +206,14 @@ body{
     padding: 7px 11px;
     border: 0;
     border-radius: 20px;
-    background-color: rgba(39, 87, 217, 0.09);
-    color: #2757d9;
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
     font: inherit;
     cursor: pointer;
 }
 
 .details-button:hover{
-    background-color: rgba(39, 87, 217, 0.16);
+    background-color: var(--color-accent-hover);
 }
 
 @media (max-width: 600px){
