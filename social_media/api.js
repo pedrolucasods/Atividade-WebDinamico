@@ -18,13 +18,13 @@ export class Api{
             const data = await response.json()
             return data
         } catch (error) {
-            return {error:error}
+            console.error(error)
+            return []
         }
     }
 
     async getUsers(){
-        const users = await this.#users
-        const posts = await this.#posts
+        const [users,posts] = await Promise.all([this.#users,this.#posts])
         const data = users.map(user =>({
             ...user,
             quantityPosts:posts.filter(post => post.userId == user.id).length
@@ -32,19 +32,33 @@ export class Api{
         return data
     }
 
-    async getPosts(){
-        const posts = await this.#posts
-        const users = await this.#users
-        const comments = await this.#comments
+    async getPosts(paginaAtual = 1, limite = 6){
+        const [posts,users,comments] = await Promise.all([this.#posts,this.#users,this.#comments])
+
+        // calc paginação
+        const totalItens = posts.length
+        const totalPaginas = Math.ceil(totalItens/limite) || 1
+
+        const paginaSegura = Math.max(1, Math.min(paginaAtual, totalPaginas))
+        const inicio = (paginaSegura - 1) * limite
+        const fim = inicio + limite
+
+        const postsPaginados = posts.slice(inicio,fim)
+
         const data = {
-            quantity:posts.length,
-            posts:posts.map(post=>({
+            quantity:postsPaginados.length,
+            posts:postsPaginados.map(post=>({
                 userName:users.filter(user=>user.id == post.userId)[0].name,
                 ...post,
                 quantityComments:comments.filter(comment=>comment.postId == post.id).length
             }))
         }
-        return data
+        return {
+            paginaAtual,
+            limite,
+            totalPaginas,
+            data
+        }
     }
 
     async getComments(post_id){

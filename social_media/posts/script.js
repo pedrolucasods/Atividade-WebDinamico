@@ -20,7 +20,27 @@ document.addEventListener("DOMContentLoaded",async ()=>{
             const textInput = inputSearch.value
             filter_post(valueField,textInput)
         })
-        show_posts()
+
+        const api = new Api()
+        let currentPage = 1
+        let limit = Number(document.getElementById("page-limit").value)
+        const previousPageButton = document.getElementById("previous-page")
+        const nextPageButton = document.getElementById("next-page")
+
+        previousPageButton.addEventListener("click", async ()=>{
+            if(currentPage > 1){
+                currentPage = await show_posts(currentPage - 1, limit, api)
+            }
+        })
+        nextPageButton.addEventListener("click", async ()=>{
+            currentPage = await show_posts(currentPage + 1, limit, api)
+        })
+        document.getElementById("page-limit").addEventListener("change", async (event)=>{
+            limit = Number(event.target.value)
+            currentPage = await show_posts(1, limit, api)
+        })
+
+        currentPage = await show_posts(currentPage, limit, api)
     }else{
         const emptyDiv = document.getElementById("empty")
         const messageH2 = emptyDiv.querySelector("h2")
@@ -31,13 +51,21 @@ document.addEventListener("DOMContentLoaded",async ()=>{
 
 
 
-async function show_posts(){
-    const api = new Api()
-    const dataPosts = await api.getPosts()
-    const postsArray = dataPosts.posts
-    if(dataPosts.quantity > 0){
-        const listPostsDiv = document.getElementsByClassName('list-posts')[0]
-        console.log(listPostsDiv)
+async function show_posts(page, limit, api){
+    const dataPosts = await api.getPosts(page, limit)
+    const listPostsDiv = document.getElementsByClassName('list-posts')[0]
+    const previousPageButton = document.getElementById("previous-page")
+    const nextPageButton = document.getElementById("next-page")
+    const pageInfo = document.getElementById("page-info")
+
+    listPostsDiv.textContent = ""
+    previousPageButton.disabled = dataPosts.paginaAtual <= 1
+    nextPageButton.disabled = dataPosts.paginaAtual >= dataPosts.totalPaginas
+    pageInfo.textContent = `Página ${dataPosts.paginaAtual} de ${dataPosts.totalPaginas} — ${dataPosts.totalPaginas - dataPosts.paginaAtual} páginas restantes`
+
+    const postsArray = dataPosts.data.posts
+    if(dataPosts.data.quantity > 0){
+        document.getElementById("empty").style.display = "none"
         postsArray.forEach(async (post) => {
             const postDiv = document.createElement("div")
             postDiv.classList.add("post")
@@ -155,12 +183,16 @@ async function show_posts(){
                 }
                 commentListDiv.dataset.loaded = "true"
             })
-            
         })
+        const inputSearch = document.getElementById("search-post")
+        if(inputSearch.value){
+            filter_post(document.getElementById("field_search").value, inputSearch.value)
+        }
     }else{
         const emptyDiv = document.getElementById("empty")
         emptyDiv.style.display = "flex"
     }
+    return dataPosts.paginaAtual
 }
 
 function filter_post(field,text){

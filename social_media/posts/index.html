@@ -17,6 +17,13 @@
             </div>
             <div class="menu-actions">
                 <button class="button-link" id="goto-users-page">Usuários</button>
+                <label for="page-limit">Por página:</label>
+                <select name="page-limit" id="page-limit">
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
                 <select name="field_search" id="field_search">
                     <option value="title">Title</option>
                     <option value="id">Id</option>
@@ -63,6 +70,11 @@
                     </div>
                 </div>
             </div> -->
+        </div>
+        <div class="pagination">
+            <button type="button" id="previous-page" disabled>Anterior</button>
+            <span id="page-info"></span>
+            <button type="button" id="next-page" disabled>Próxima</button>
         </div>
     </div>
 </body>
