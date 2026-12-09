@@ -9,8 +9,27 @@ document.addEventListener("DOMContentLoaded",async()=>{
             filter_users(valueField,valueInput.toLowerCase())
 
         })
-        console.log("whta sup")
-        show_users()
+
+        const api = new Api()
+        let currentPage = 1
+        let limit = Number(document.getElementById("page-limit").value)
+        const previousPageButton = document.getElementById("previous-page")
+        const nextPageButton = document.getElementById("next-page")
+
+        previousPageButton.addEventListener("click", async ()=>{
+            if(currentPage > 1){
+                currentPage = await show_users(currentPage - 1, limit, api)
+            }
+        })
+        nextPageButton.addEventListener("click", async ()=>{
+            currentPage = await show_users(currentPage + 1, limit, api)
+        })
+        document.getElementById("page-limit").addEventListener("change", async (event)=>{
+            limit = Number(event.target.value)
+            currentPage = await show_users(1, limit, api)
+        })
+
+        currentPage = await show_users(currentPage, limit, api)
     }else{
         const emptyDiv = document.getElementById("empty")
         const messageH2 = emptyDiv.querySelector("h2")
@@ -19,13 +38,21 @@ document.addEventListener("DOMContentLoaded",async()=>{
     }
 })
 
-async function show_users(){
-    const api = new Api()
-    const dataUsers = await api.getUsers()
-    console.log(dataUsers.length)
-    if(dataUsers.length > 0){
-        const listUsersMain = document.getElementsByClassName("list-users")[0]
-        dataUsers.forEach(user => {
+async function show_users(page, limit, api){
+    const dataUsers = await api.getUsers(page, limit)
+    const listUsersMain = document.getElementsByClassName("list-users")[0]
+    const previousPageButton = document.getElementById("previous-page")
+    const nextPageButton = document.getElementById("next-page")
+    const pageInfo = document.getElementById("page-info")
+
+    listUsersMain.textContent = ""
+    previousPageButton.disabled = dataUsers.paginaAtual <= 1
+    nextPageButton.disabled = dataUsers.paginaAtual >= dataUsers.totalPaginas
+    pageInfo.textContent = `Página ${dataUsers.paginaAtual} de ${dataUsers.totalPaginas} — ${dataUsers.totalPaginas - dataUsers.paginaAtual} páginas restantes`
+
+    if(dataUsers.data.length > 0){
+        document.getElementById("empty").style.display = "none"
+        dataUsers.data.forEach(user => {
             // elemento pai do usuário
             const userArticle = document.createElement("article")
             userArticle.classList.add("user")
@@ -83,10 +110,16 @@ async function show_users(){
 
             listUsersMain.appendChild(userArticle)
         });
+
+        const inputSearch = document.getElementById("search-user")
+        if(inputSearch.value){
+            filter_users(document.getElementById("field_search").value, inputSearch.value.toLowerCase())
+        }
     }else{
         const emptyDiv = document.getElementById("empty")
         emptyDiv.style.display = "flex"
     }
+    return dataUsers.paginaAtual
 }
 
 function filter_users(field,text){

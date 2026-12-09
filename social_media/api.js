@@ -23,13 +23,27 @@ export class Api{
         }
     }
 
-    async getUsers(){
+    async getUsers(paginaAtual = 1, limite = 6){
         const [users,posts] = await Promise.all([this.#users,this.#posts])
-        const data = users.map(user =>({
+
+        const totalItens = users.length
+        const totalPaginas = Math.ceil(totalItens/limite) || 1
+
+        const paginaSegura = Math.max(1, Math.min(paginaAtual,totalPaginas))
+        const inicio = (paginaSegura - 1) * limite
+        const fim = inicio+limite 
+
+        const usersPaginados = users.slice(inicio,fim)
+        const data = usersPaginados.map(user =>({
             ...user,
             quantityPosts:posts.filter(post => post.userId == user.id).length
         }))
-        return data
+        return {
+            paginaAtual,
+            limite,
+            totalPaginas,
+            data
+        }
     }
 
     async getPosts(paginaAtual = 1, limite = 6){
