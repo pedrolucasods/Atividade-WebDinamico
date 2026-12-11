@@ -65,7 +65,7 @@ async function show_users(page, limit, api){
             userNameDiv.classList.add("user-name")
 
             const iconUserSpan = document.createElement("span")
-            iconUserSpan.classList.add("material-icons")
+            iconUserSpan.classList.add("material-symbols-outlined")
             iconUserSpan.textContent = "account_circle"
             userNameDiv.appendChild(iconUserSpan)
 
@@ -88,7 +88,7 @@ async function show_users(page, limit, api){
             userEmailP.classList.add("user-email")
 
             const iconEmailSpan = document.createElement("span")
-            iconEmailSpan.classList.add("material-icons")
+            iconEmailSpan.classList.add("material-symbols-outlined")
             iconEmailSpan.textContent = "email"
             userEmailP.append(iconEmailSpan)
 

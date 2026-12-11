@@ -1,15 +1,19 @@
 *{
     box-sizing: border-box;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
 }
 
 body{
+    font-family: var(--font-body);
     display: flex;
     height: 100vh;
-    padding: 40px;
     background-color: var(--color-page-background);
     color: var(--color-text);
+}
+
+h1, h2, h3{
+    font-family: var(--font-heading);
 }
 
 .container{
@@ -19,21 +23,25 @@ body{
     background-color: var(--color-container);
     width: 100%;
     border-radius: 30px;
-    padding: 10px;
     min-height: 0;
 }
 
 .menu{
     display: flex;
-    background-color: var(--color-surface);
+    background-color: var(--color-list-background);
     width: 100%;
     justify-content: space-between;
-    padding: 10px;
-    border-radius: 30px;
+    padding: 10px 160px 10px 160px;
+    border-bottom: 1.5px solid var(--color-border);
 }
 
 .menu-title{
     display: flex;
+    align-items: center;
+}
+
+.menu-title h1{
+    font-size: var(--font-size-xl);
 }
 
 .menu-actions{
@@ -44,28 +52,38 @@ body{
 
 .menu-actions select,
 .menu-actions input,
-.button-link{
-    min-height: 42px;
+.button-link,
+.pagination button,
+.pagination select{
+    min-height: 36px;
     margin: 0;
     padding: 0 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    background-color: var(--color-surface);
+    border: 0px solid var(--color-border);
+    border-radius: 20px;
+    background-color: var(--color-buttons);
     color: var(--color-text);
     font: inherit;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.button-link:hover,
+.pagination button:hover:not(:disabled){
+    filter: brightness(96%);
 }
 
 .menu-actions select,
-.button-link{
+.button-link,
+.pagination button,
+.pagination select{
     cursor: pointer;
 }
 
 .menu-actions select:focus,
-.menu-actions input:focus{
-    border-color: var(--color-accent);
+.menu-actions input:focus,
+.pagination select:focus{
+    filter: brightness(96%);
+    border: 1.5px solid var(--color-border);
     outline: none;
-    box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .menu-actions input{
@@ -84,32 +102,31 @@ body{
     background-color: var(--color-list-background);
     flex: 1;
     min-height: 0;
-    width: 90%;
+    width: 100%;
     height: 100%;
-    margin-top: 10px;
-    border-radius: 15px;
-    gap: 30px;
-    padding: 20px;
+    border-radius: 10px;
+    gap: 10px;
+    padding: 10px;
     overflow-y: auto;
 }
 
 .pagination{
     display: flex;
+    width: 100%;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-top: 10px;
+    gap: 4px;
+    background-color: var(--color-list-background);
+    padding: 10px;
+    border-top: 1.5px solid var(--color-border);
 }
 
-.pagination button{
-    min-height: 38px;
-    padding: 0 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    font: inherit;
-    cursor: pointer;
+.pagination label{
+    color: var(--color-text-secondary);
+}
+
+.pagination select{
+    margin-right: 12px;
 }
 
 .pagination button:disabled{
@@ -126,6 +143,7 @@ body{
     display: none;
     position: absolute;
     inset: 0;
+    margin: 0 auto;
     width: 90%;
     height: auto;
     padding-top: 80px;
@@ -147,10 +165,11 @@ body{
     display: flex;
     flex-direction: column;
     background-color: var(--color-surface);
+    margin: 0 auto;
     width: 60%;
     flex-shrink: 0;
     padding: 10px;
-    border-radius: 15px;
+    border-radius: 10px;
     gap: 10px;
 }
 
@@ -170,22 +189,29 @@ body{
     height: 20%;
 }
 
-.user-name .material-icons{
+.user-name .material-symbols-outlined{
     flex-shrink: 0;
-    font-size: 24px;
+    font-size: var(--icon-size-lg);
 }
 
 .user-name h4{
-    width: 90%;
-    margin: 0 auto;
-    font-size: 25px;
+    width: 95%;
+    margin: 0;
+    padding-left: 5px;
+    font-size: var(--font-size-md);
     overflow-wrap: anywhere;
 }
 
-.user-id{
+#user-id{
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
     margin: 0;
-    font-size: 20px;
+    padding: 2px 12px;
+    border-radius: 20px;
+    background-color: var(--color-buttons);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
 }
 
 .user-info{
@@ -196,10 +222,8 @@ body{
     width: 100%;
     min-height: 120px;
     padding: 18px 20px;
-    border: 1px solid var(--color-border);
     border-radius: 12px;
-    background-color: var(--color-surface);
-    box-shadow: 0 4px 12px var(--color-shadow);
+    background-color: var(--color-list-background);
 }
 
 .user-email{
@@ -210,7 +234,7 @@ body{
     width: 100%;
     margin: 0;
     color: var(--color-text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-base);
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
@@ -219,11 +243,11 @@ body{
     margin: 0;
 }
 
-.user-email .material-icons{
+.user-email .material-symbols-outlined{
     flex-shrink: 0;
     margin: 0;
     color: var(--color-accent);
-    font-size: 18px;    
+    font-size: var(--icon-size-sm);    
 }
 
 .details-button{
@@ -232,7 +256,7 @@ body{
     align-self: flex-start;
     gap: 7px;
     margin: auto 0 0;
-    padding: 7px 11px;
+    padding: 6px 12px;
     border: 0;
     border-radius: 20px;
     background-color: var(--color-accent-soft);
@@ -259,14 +283,15 @@ body{
     }
 
     .menu-title h1{
-        font-size: 24px;
+        font-size: var(--font-size-xl);
     }
 
     .menu-actions{
         width: 100%;
     }
 
-    .menu-actions select{
+    .menu-actions select,
+    .pagination select{
         flex-shrink: 0;
     }
 

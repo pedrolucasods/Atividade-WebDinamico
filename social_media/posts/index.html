@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark")
+        }
+    </script>
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chat_bubble" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=account_circle,arrow_back,chat_bubble,email" />
     <title>Document</title>
 </head>
 <body>
     <div class="container">
         <div class="menu">
             <div class="menu-title">
-                <h1>Social Media | Posts</h1>
+                <h2>Social Media > Posts</h2>
             </div>
             <div class="menu-actions">
                 <button class="button-link" id="goto-users-page">Usuários</button>
-                <label for="page-limit">Por página:</label>
-                <select name="page-limit" id="page-limit">
-                    <option value="5" selected>5</option>
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                    <option value="50">50</option>
-                </select>
+
+                <label for="field_search">Filtro:</label>
                 <select name="field_search" id="field_search">
                     <option value="title">Title</option>
                     <option value="id">Id</option>
                 </select>
                 <input type="text" id="search-post" placeholder="Buscar post...">
+                <button type="button" id="theme-toggle" class="button-link">Escuro</button>
             </div>
         </div>
         <div class="empty" id="empty">
@@ -38,7 +38,7 @@
             <!-- <div class="post">
                 <div class="header-post">
                     <div class="user-name">
-                        <span class="material-icons">account_circle</span>
+                        <span class="material-symbols-outlined">account_circle</span>
                         <h4>Marcio airicvlkj alçksdjf</h4>
                     </div>
                     <p id="post-id">#1</p>
@@ -72,6 +72,13 @@
             </div> -->
         </div>
         <div class="pagination">
+            <label for="page-limit">Por página:</label>
+            <select name="page-limit" id="page-limit">
+                <option value="5" selected>5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+            </select>
             <button type="button" id="previous-page" disabled>Anterior</button>
             <span id="page-info"></span>
             <button type="button" id="next-page" disabled>Próxima</button>
@@ -79,4 +86,5 @@
     </div>
 </body>
 <script type="module" src="script.js" defer></script>
+<script type="module" src="../theme.js"></script>
 </html>

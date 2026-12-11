@@ -77,9 +77,9 @@ async function show_posts(page, limit, api){
             const divUserName = document.createElement("div")
             divUserName.classList.add("user-name")
             const iconUserName = document.createElement("span")
-            iconUserName.classList.add("material-icons")
+            iconUserName.classList.add("material-symbols-outlined")
             iconUserName.textContent = "account_circle"
-            const h4UserName = document.createElement("h4")
+            const h4UserName = document.createElement("h3")
             h4UserName.textContent = post.userName
             divUserName.appendChild(iconUserName)
             divUserName.appendChild(h4UserName)
@@ -110,10 +110,14 @@ async function show_posts(page, limit, api){
             const commentIcon = document.createElement("span")
             commentIcon.classList.add("material-symbols-outlined")
             commentIcon.textContent = "chat_bubble"
+
             const pQuantity = document.createElement("p")
-            pQuantity.textContent= post.quantityComments
+            pQuantity.textContent = post.quantityComments
+
             commentDivPost.appendChild(commentIcon)
             commentDivPost.appendChild(pQuantity)
+
+
 
             const commentListDiv = document.createElement("div")
             commentListDiv.classList.add("comments-list")
@@ -153,7 +157,7 @@ async function show_posts(page, limit, api){
                         commentUserEmail.classList.add("user-comment-email")
 
                         const iconUserComment = document.createElement("span")
-                        iconUserComment.classList.add("material-icons")
+                        iconUserComment.classList.add("material-symbols-outlined")
                         iconUserComment.textContent = "account_circle"
 
                         const pUserEmail = document.createElement("p")
