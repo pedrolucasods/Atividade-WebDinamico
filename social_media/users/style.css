@@ -16,6 +16,7 @@ h1, h2, h3{
     font-family: var(--font-heading);
 }
 
+
 .container{
     display: flex;
     flex-direction: column;
@@ -189,9 +190,10 @@ h1, h2, h3{
     height: 20%;
 }
 
-.user-name .material-symbols-outlined{
+.user-name .icon{
     flex-shrink: 0;
-    font-size: var(--icon-size-lg);
+    width: var(--icon-size-lg);
+    height: var(--icon-size-lg);
 }
 
 .user-name h4{

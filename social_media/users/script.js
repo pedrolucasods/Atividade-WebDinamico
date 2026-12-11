@@ -1,4 +1,5 @@
 import {Api} from '../api.js'
+import {iconUserCircle} from '../icons.js'
 document.addEventListener("DOMContentLoaded",async()=>{
     if(navigator.onLine){
         const inputSearch = document.getElementById("search-user")
@@ -48,7 +49,7 @@ async function show_users(page, limit, api){
     listUsersMain.textContent = ""
     previousPageButton.disabled = dataUsers.paginaAtual <= 1
     nextPageButton.disabled = dataUsers.paginaAtual >= dataUsers.totalPaginas
-    pageInfo.textContent = `Página ${dataUsers.paginaAtual} de ${dataUsers.totalPaginas} — ${dataUsers.totalPaginas - dataUsers.paginaAtual} páginas restantes`
+    pageInfo.textContent = `Página ${dataUsers.paginaAtual} de ${dataUsers.totalPaginas}`
 
     if(dataUsers.data.length > 0){
         document.getElementById("empty").style.display = "none"
@@ -64,9 +65,7 @@ async function show_users(page, limit, api){
             const userNameDiv = document.createElement("div")
             userNameDiv.classList.add("user-name")
 
-            const iconUserSpan = document.createElement("span")
-            iconUserSpan.classList.add("material-symbols-outlined")
-            iconUserSpan.textContent = "account_circle"
+            const iconUserSpan = iconUserCircle()
             userNameDiv.appendChild(iconUserSpan)
 
             const userNameH4 = document.createElement("h4")

@@ -280,8 +280,9 @@ h1, h2, h3 {
     color: var(--color-accent);
 }
 
-.comments .material-symbols-outlined{
-    font-size: var(--icon-size-xs);
+.comments .icon{
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
 }
 
 .comments p{
@@ -327,10 +328,11 @@ h1, h2, h3 {
     font-size: var(--font-size-xs);
 }
 
-.user-comment-email .material-symbols-outlined{
+.user-comment-email .icon{
     flex-shrink: 0;
     color: var(--color-accent);
-    font-size: var(--icon-size-sm);
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
     margin: 0;
 }
 

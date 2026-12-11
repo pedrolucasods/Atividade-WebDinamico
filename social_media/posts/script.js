@@ -1,4 +1,5 @@
 import {Api} from '../api.js'
+import {iconUserCircle, iconChatBubble} from '../icons.js'
 document.addEventListener("DOMContentLoaded",async ()=>{
     const btnUserRedirect = document.getElementById("goto-users-page")
     btnUserRedirect.addEventListener("click",()=>{
@@ -61,7 +62,7 @@ async function show_posts(page, limit, api){
     listPostsDiv.textContent = ""
     previousPageButton.disabled = dataPosts.paginaAtual <= 1
     nextPageButton.disabled = dataPosts.paginaAtual >= dataPosts.totalPaginas
-    pageInfo.textContent = `Página ${dataPosts.paginaAtual} de ${dataPosts.totalPaginas} — ${dataPosts.totalPaginas - dataPosts.paginaAtual} páginas restantes`
+    pageInfo.textContent = `Página ${dataPosts.paginaAtual} de ${dataPosts.totalPaginas}`
 
     const postsArray = dataPosts.data.posts
     if(dataPosts.data.quantity > 0){
@@ -76,9 +77,7 @@ async function show_posts(page, limit, api){
 
             const divUserName = document.createElement("div")
             divUserName.classList.add("user-name")
-            const iconUserName = document.createElement("span")
-            iconUserName.classList.add("material-symbols-outlined")
-            iconUserName.textContent = "account_circle"
+            const iconUserName = iconUserCircle()
             const h4UserName = document.createElement("h3")
             h4UserName.textContent = post.userName
             divUserName.appendChild(iconUserName)
@@ -107,9 +106,7 @@ async function show_posts(page, limit, api){
             const commentDivPost = document.createElement("div")
             commentDivPost.classList.add("comments")
 
-            const commentIcon = document.createElement("span")
-            commentIcon.classList.add("material-symbols-outlined")
-            commentIcon.textContent = "chat_bubble"
+            const commentIcon = iconChatBubble()
 
             const pQuantity = document.createElement("p")
             pQuantity.textContent = post.quantityComments
@@ -156,9 +153,7 @@ async function show_posts(page, limit, api){
                         const commentUserEmail = document.createElement("div")
                         commentUserEmail.classList.add("user-comment-email")
 
-                        const iconUserComment = document.createElement("span")
-                        iconUserComment.classList.add("material-symbols-outlined")
-                        iconUserComment.textContent = "account_circle"
+                        const iconUserComment = iconUserCircle()
 
                         const pUserEmail = document.createElement("p")
                         pUserEmail.textContent = comment.email
